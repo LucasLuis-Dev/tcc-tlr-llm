@@ -41,16 +41,16 @@ def load_requirements(requirements_dir: Optional[Path] = None) -> Dict[str, str]
 
 def load_test_cases(test_cases_dir: Optional[Path] = None) -> Dict[str, str]:
     """
-    Lê todos os arquivos de código/casos de teste (.java / .txt) do diretório especificado.
+    Lê todos os arquivos de código-fonte / classes Java (.java / .txt) do diretório especificado.
     
-    :param test_cases_dir: Caminho para a pasta contendo os arquivos de casos de teste / classes.
-    :return: Dicionário mapeando test_id (ex: 'GetUserNameAction.java') para o código/texto.
+    :param test_cases_dir: Caminho para a pasta contendo os arquivos de código-fonte / classes Java.
+    :return: Dicionário mapeando test_id (ex: 'GetUserNameAction.java') para o código-fonte.
     """
     tc_dir = Path(test_cases_dir) if test_cases_dir else TEST_CASES_DIR
     test_cases = {}
 
     if not tc_dir.exists():
-        raise FileNotFoundError(f"Diretório de casos de teste não encontrado: {tc_dir}")
+        raise FileNotFoundError(f"Diretório de classes Java / código-fonte não encontrado: {tc_dir}")
 
     # Suporta arquivos .java e .txt, tanto no diretório plano quanto recursivo
     patterns = ["*.java", "*.txt", "**/*.java", "**/*.txt"]
@@ -65,9 +65,9 @@ def load_test_cases(test_cases_dir: Optional[Path] = None) -> Dict[str, str]:
                     content = f.read().strip()
                     test_cases[file_path.name] = content
             except Exception as e:
-                print(f"[Aviso] Falha ao ler caso de teste/código {file_path.name}: {e}")
+                print(f"[Aviso] Falha ao ler classe Java / código-fonte {file_path.name}: {e}")
 
-    print(f"Total de casos de teste/classes carregados: {len(test_cases)}")
+    print(f"Total de classes Java / arquivos de código-fonte carregados: {len(test_cases)}")
     return test_cases
 
 
@@ -123,7 +123,7 @@ def build_processed_dataset(
     output_file: Optional[Path] = None,
 ) -> pd.DataFrame:
     """
-    Unifica requisitos, casos de teste e a matriz de rastreabilidade em um único DataFrame,
+    Unifica requisitos, classes Java (código-fonte) e a matriz de rastreabilidade em um único DataFrame,
     gerando a matriz completa de candidatos (produto cartesiano).
     
     Exporta o DataFrame consolidado para 'data/processed/itrust_processed.csv'.
@@ -140,7 +140,7 @@ def build_processed_dataset(
     ground_truth = load_ground_truth(ground_truth_file)
 
     rows = []
-    print("Gerando pares de candidatos (requisitos x casos de teste)...")
+    print("Gerando pares de candidatos (requisitos x classes Java)...")
     for req_id, req_text in reqs.items():
         for test_id, test_text in tests.items():
             is_linked = 1 if (req_id, test_id) in ground_truth else 0

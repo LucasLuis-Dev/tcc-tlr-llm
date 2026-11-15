@@ -1,6 +1,6 @@
-# TCC TLR LLM - Recuperação de Links de Rastreabilidade com LLMs
+# TCC TLR LLM - Recuperação de Elos de Rastreabilidade com LLMs
 
-Projeto de Trabalho de Conclusão de Curso focado na **Recuperação de Links de Rastreabilidade (Traceability Link Recovery - TLR)** entre artefatos de software (como requisitos e código-fonte/classes) utilizando **Modelos de Linguagem de Larga Escala (LLMs)** aplicados ao benchmark **iTrust**.
+Projeto de Trabalho de Conclusão de Curso focado na **Recuperação de Elos de Rastreabilidade (Traceability Link Recovery - TLR)** entre **Requisitos de Software e Código-Fonte / Classes Java** utilizando **Grandes Modelos de Linguagem (LLMs)** aplicados ao benchmark **iTrust**.
 
 ---
 
@@ -12,7 +12,8 @@ tcc-tlr-llm/
 │   ├── raw/                # Dados brutos do benchmark (não versionados no git)
 │   └── processed/          # Dados processados e prontos para modelagem/experimentos
 ├── notebooks/
-│   └── 01_exploracao_dataset.ipynb  # Notebook de análise exploratória
+│   ├── 01_exploracao_dataset.ipynb  # Notebook de análise exploratória
+│   └── 02_analise_erros.ipynb       # Notebook de análise qualitativa de erros (FP/FN)
 ├── src/
 │   ├── api_clients.py      # Integração com APIs de LLMs (Gemini, OpenRouter)
 │   ├── evaluate.py         # Cálculo de métricas (Precision, Recall, F1, etc.)

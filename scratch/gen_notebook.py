@@ -64,7 +64,7 @@ if not df_fp_high_prec.empty:
     print("="*80)
     print(f"REQUISITO:\\n{amostra_fp['req_text']}")
     print("-" * 80)
-    print(f"CASO DE TESTE:\\n{amostra_fp['test_text'][:1000]}... [truncado]")
+    print(f"CLASSE JAVA (CÓDIGO-FONTE):\\n{amostra_fp['test_text'][:1000]}... [truncado]")
 """
 
 text_fn = """\
@@ -91,7 +91,7 @@ if not df_fn_gpt.empty:
     print("="*80)
     print(f"REQUISITO:\\n{amostra_fn['req_text']}")
     print("-" * 80)
-    print(f"CASO DE TESTE:\\n{amostra_fn['test_text'][:1000]}... [truncado]")
+    print(f"CLASSE JAVA (CÓDIGO-FONTE):\\n{amostra_fn['test_text'][:1000]}... [truncado]")
 """
 
 text_viz = """\
