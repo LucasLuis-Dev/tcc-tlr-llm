@@ -73,6 +73,13 @@ def prf(tp, fp, fn):
     return p, r, f1, f2
 
 
+def mcc(tp, fp, tn, fn):
+    tp, fp, tn, fn = np.asarray(tp, float), np.asarray(fp, float), np.asarray(tn, float), np.asarray(fn, float)
+    denom = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(denom > 0, (tp * tn - fp * fn) / denom, 0.0)
+
+
 def counts(y, yhat):
     y, yhat = np.asarray(y, int), np.asarray(yhat, int)
     return (int(((y == 1) & (yhat == 1)).sum()), int(((y == 0) & (yhat == 1)).sum()),
@@ -224,6 +231,7 @@ def main():
             rows.append({
                 "Modelo": m, "Estratégia": s, "VP": tp, "FP": fp, "VN": tn, "FN": fn,
                 "Precisão": p, "Revocação": r, "F1": f1, "F2": f2,
+                "MCC": float(mcc(tp, fp, tn, fn)),
                 "F1_IC_inf": ci(bf1)[0], "F1_IC_sup": ci(bf1)[1],
                 "Prec_IC_inf": ci(bp)[0], "Prec_IC_sup": ci(bp)[1],
                 "Rev_IC_inf": ci(br)[0], "Rev_IC_sup": ci(br)[1],
@@ -319,6 +327,8 @@ def main():
             "ΔF1_IC_inf": ci(delta)[0], "ΔF1_IC_sup": ci(delta)[1],
             "Prop_boot_ΔF1<=0": float((delta <= 0).mean()),
             "McNemar_b(ref acerta, outro erra)": b, "McNemar_c(ref erra, outro acerta)": c,
+            "Odds_Ratio": (b / c) if c > 0 else float("inf"),
+            "Cohen_g": (b / (b + c) - 0.5) if (b + c) > 0 else 0.0,
             "p_McNemar": p_mc,
         })
     pt = pd.DataFrame(prow)
