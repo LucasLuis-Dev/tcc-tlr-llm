@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rastreabilidade com LLMs · TCC CIn/UFPE</title>
+  <link rel="icon" type="image/png" href="assets/cin-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#topo">
+        <img class="brand-logo" src="assets/cin-icon.png" alt="Logo CIn-UFPE" />
+        <span class="brand-copy">
+          <span class="brand-title">Rastreabilidade com LLMs</span>
+          <span class="brand-subtitle">CIn · UFPE · TCC 2026</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#contexto" class="current">Estudo</a>
+        <a href="#pipeline">Método</a>
+        <a href="#desafio">Prática</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#conclusoes">Conclusão</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Alternar tema claro/escuro">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">Modo Escuro</span>
+        </button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" hidden aria-label="Menu mobile">
+      <div class="container mobile-nav-inner">
+        <a href="#contexto" class="current">Estudo &amp; RQs</a>
+        <a href="#pipeline">Método</a>
+        <a href="#desafio">Na Prática</a>
+        <a href="#simulador">Simulador 1:102,5</a>
+        <a href="#resultados">Resultados &amp; Custo</a>
+        <a href="#conclusoes">Conclusão</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-topline">
+          <span class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>TRABALHO DE CONCLUSÃO DE CURSO</span>
+          <span class="hero-edition">SISTEMAS DE INFORMAÇÃO · 2026</span>
+        </div>
+
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <div class="hero-topic">ENGENHARIA DE SOFTWARE &amp; INTELIGÊNCIA ARTIFICIAL</div>
+            <h1>
+              Recuperação de elos de rastreabilidade entre requisitos de software e código-fonte Java com <em>grandes modelos de linguagem.</em>
+            </h1>
+            <p class="hero-sub">
+              Benchmark médico <strong>iTrust</strong>: por que métodos léxicos empatam com LLMs na amostra 1:2, mas colapsam na matriz real do sistema (<strong>1:102,5</strong>).
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contexto">Ver questões e método <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-secondary" href="#simulador">Simular 1:102,5 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <figure class="research-figure">
+            <figcaption class="figure-caption">
+              <span>FIG. 01</span>
+              <span>RECUPERAÇÃO DE ELOS</span>
+            </figcaption>
+
+            <div class="trace-diagram">
+              <div class="trace-node">
+                <span class="node-symbol" aria-hidden="true">≡</span>
+                <div class="node-body">
+                  <strong>Requisito</strong>
+                  <span>Especificação em linguagem natural</span>
+                </div>
+                <span class="node-tag">UC</span>
+              </div>
+
+              <div class="trace-connector">
+                <span class="connector-line" aria-hidden="true"></span>
+                <span class="connector-label">INFERÊNCIA SEMÂNTICA</span>
+                <span class="connector-line" aria-hidden="true"></span>
+              </div>
+
+              <div class="trace-model">
+                <span class="model-glyph" aria-hidden="true">✧</span>
+                <div class="model-body">
+                  <strong>Grandes modelos de linguagem</strong>
+                  <small>ZERO-SHOT · FEW-SHOT · CoT</small>
+                </div>
+              </div>
+
+              <div class="trace-connector">
+                <span class="connector-line" aria-hidden="true"></span>
+                <span class="connector-label">ELO DE RASTREABILIDADE</span>
+                <span class="connector-line" aria-hidden="true"></span>
+              </div>
+
+              <div class="trace-node">
+                <span class="node-symbol" aria-hidden="true">{ }</span>
+                <div class="node-body">
+                  <strong>Código-fonte</strong>
+                  <span>Classes Java do sistema iTrust</span>
+                </div>
+                <span class="node-tag">.java</span>
+              </div>
+            </div>
+
+            <div class="figure-footer">
+              <span><span class="eyebrow-dot" aria-hidden="true"></span>Benchmark iTrust</span>
+              <span>131 requisitos · 226 classes</span>
+            </div>
+          </figure>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <span class="meta-label">AUTOR</span>
+            <span class="meta-value">Lucas Luis de Souza</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">ORIENTADORA</span>
+            <span class="meta-value">Profa. Dra. Jéssyka Vilela</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">INSTITUIÇÃO</span>
+            <span class="meta-value">Centro de Informática · UFPE</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value">29.606</div>
+            <div class="kpi-label">Pares no iTrust</div>
+            <div class="kpi-detail">131 reqs × 226 classes (286 positivos · 0,97%)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">12.870</div>
+            <div class="kpi-label">Inferências LLM</div>
+            <div class="kpi-detail">5 modelos × 3 prompts em 858 pares (1:2)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">0,620 vs. 0,561</div>
+            <div class="kpi-label">MCC (GPT-4o-mini vs. LSI)</div>
+            <div class="kpi-detail">13 falsos positivos vs. 63 na amostra 1:2</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">US$ 0,28 / 1k</div>
+            <div class="kpi-label">GPT-4o-mini Few-shot</div>
+            <div class="kpi-detail">F1 = 68,57% por US$ 0,72 no experimento</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 01: CONTEXTO & QUESTÕES DE PESQUISA -->
+    <section id="contexto" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">01 <span class="tag-divider" aria-hidden="true"></span> Problema &amp; Questões de Pesquisa</span>
+            <h2>Por que Este Trabalho Foi Feito</h2>
+            <p class="section-desc">
+              Conectar requisitos a classes Java mantém auditoria e manutenção seguras, mas em sistemas reais quase tudo é par negativo.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 20px;">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">O Problema</span>
+              <span class="pill pill-crimson">0,97% positivos</span>
+            </div>
+            <p class="card-note" style="margin-bottom: 0;">
+              No iTrust, apenas <strong>286 de 29.606 pares</strong> são elos reais (proporção <strong>1:102,5</strong>).
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">A Lacuna</span>
+              <span class="pill pill-amber">Vocabulary Mismatch</span>
+            </div>
+            <p class="card-note" style="margin-bottom: 0;">
+              RI clássica gera ruído massivo; estudos com LLMs costumam ignorar o desbalanceamento real e o custo.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">A Entrega</span>
+              <span class="pill pill-emerald">15 Configs + 3 RI</span>
+            </div>
+            <p class="card-note" style="margin-bottom: 0;">
+              Benchmark pareado (McNemar/MCC), projeção até <strong>1:102,5</strong>, análise de erros e custo via API.
+            </p>
+          </div>
+        </div>
+
+        <div class="rq-grid">
+          <div class="card rq-card">
+            <div class="rq-head">
+              <span class="pill pill-indigo">RQ1 · Modelos &amp; Prompts</span>
+              <a class="rq-link" href="#resultados">Ver tabela →</a>
+            </div>
+            <p class="rq-question">
+              Qual o desempenho dos 5 LLMs e o impacto de <em>Zero-shot</em>, <em>Few-shot</em> e <em>CoT</em>?
+            </p>
+            <div class="rq-finding">
+              <strong>Achado:</strong> <code>GPT-4o-mini (Few-shot)</code> lidera (F1 = 68,57%, MCC = 0,620). <em>Few-shot</em> vence em 4 de 5 modelos.
+            </div>
+          </div>
+
+          <div class="card rq-card">
+            <div class="rq-head">
+              <span class="pill pill-indigo">RQ2 · Desbalanceamento</span>
+              <a class="rq-link" href="#simulador">Simular 1:102,5 →</a>
+            </div>
+            <p class="rq-question">
+              Como os LLMs se comparam a TF-IDF, BM25 e LSI em 1:2 e na matriz real (1:102,5)?
+            </p>
+            <div class="rq-finding">
+              <strong>Achado:</strong> Empate em 1:2 (p_Holm = 0,17), mas em <strong>1:102,5</strong> a RI explode para <strong>3.276–6.754 FPs</strong> (Precisão ≤ 5,4%).
+            </div>
+          </div>
+
+          <div class="card rq-card">
+            <div class="rq-head">
+              <span class="pill pill-indigo">RQ3 · Anatomia dos Erros</span>
+              <a class="rq-link" href="#erros">Ver raio-x →</a>
+            </div>
+            <p class="rq-question">
+              Quais propriedades estruturais e léxicas explicam os FPs e FNs da referência?
+            </p>
+            <div class="rq-finding">
+              <strong>Achado:</strong> <strong>80,8% dos FNs</strong> ocorrem em classes <em>Hub</em> (<code>AuthDAO</code>, <code>EmailUtil</code>) e caem em exceções (22,4%).
+            </div>
+          </div>
+
+          <div class="card rq-card">
+            <div class="rq-head">
+              <span class="pill pill-indigo">RQ4 · Viabilidade Financeira</span>
+              <a class="rq-link" href="#resultados">Calcular custo →</a>
+            </div>
+            <p class="rq-question">
+              Qual o custo via API para uso semiautomático (<em>Human-in-the-Loop</em>)?
+            </p>
+            <div class="rq-finding">
+              <strong>Achado:</strong> <code>GPT-4o-mini</code> custou <strong>US$ 0,72</strong> (~US$ 0,28/1k pares), cerca de 25× mais barato que <code>Claude Sonnet 4</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 02: METODOLOGIA, PIPELINE & JUSTIFICATIVAS -->
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">02 <span class="tag-divider" aria-hidden="true"></span> Metodologia &amp; Decisões (RQ1)</span>
+            <h2>Como o Experimento Foi Executado</h2>
+            <p class="section-desc">
+              Explore as 4 etapas do protocolo, os 3 templates de <code>prompt_templates.py</code> e o porquê de cada decisão.
+            </p>
+          </div>
+        </div>
+
+        <div id="pipelineSteps" class="pipeline-steps"></div>
+
+        <div class="grid-2" style="margin-bottom: 20px;">
+          <div id="pipelineDetailCard" class="card"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">Templates de Prompt Reais</span>
+              <span class="pill pill-indigo">Ref: GPT-4o-mini</span>
+            </div>
+            <div id="promptTabs" class="tabs"></div>
+            <p id="promptSummary" class="card-note"></p>
+            <div id="promptMetricsStrip" class="prompt-metrics-strip"></div>
+            <pre id="promptTemplateBox" class="code-box" style="max-height: 270px;"></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-title">Por que desenhamos assim? (Justificativas)</span>
+            <span class="pill pill-emerald">Rigor Estatístico</span>
+          </div>
+          <div class="rationale-grid">
+            <div class="rationale-card">
+              <h3>Corpus iTrust</h3>
+              <p>Benchmark médico clássico em Java (MVC/DAO) com 131 requisitos (<code>UC</code>, <code>S</code>, <code>E</code>) e gabarito auditado.</p>
+            </div>
+            <div class="rationale-card">
+              <h3>Amostra 1:2 (seed = 42)</h3>
+              <p>Rodar 29.606 × 15 exigiria ~444 mil chamadas. A amostra preserva 100% dos 286 positivos + 572 negativos.</p>
+            </div>
+            <div class="rationale-card">
+              <h3>Falha de API = predição 0</h3>
+              <p>Regra conservadora para HTTP 429: mantém os 858 pares pareados sem inflar artificialmente a revocação.</p>
+            </div>
+            <div class="rationale-card">
+              <h3>MCC + Bootstrap + McNemar</h3>
+              <p>MCC avalia os 4 quadrantes; Bootstrap (10.000×) gera IC 95%; McNemar + Holm-Bonferroni testa significância pareada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 03: NA PRÁTICA (DESAFIO) -->
+    <section id="desafio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">03 <span class="tag-divider" aria-hidden="true"></span> Na Prática</span>
+            <h2>Você vs. LLMs vs. RI Clássica</h2>
+            <p class="section-desc">
+              Teste 4 pares reais do iTrust e veja na prática onde humanos, léxico e LLMs acertam ou caem em armadilhas.
+            </p>
+          </div>
+          <div id="challengeScore" class="challenge-score">Placar: 0 / 0 respondidos</div>
+        </div>
+
+        <div id="caseTabs" class="tabs" role="tablist"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <span id="caseTitleBadge" class="card-head-title">Caso selecionado</span>
+            <span id="caseTypePill" class="pill pill-indigo">iTrust Benchmark</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="artifact-label">
+                <span>Requisito</span>
+                <span id="caseReqId" class="pill pill-amber">UC</span>
+              </div>
+              <div id="caseReqText" class="req-box"></div>
+            </div>
+
+            <div>
+              <div class="artifact-label">
+                <span id="caseCodeLabel">Classe Java</span>
+                <span id="caseClassId" class="pill pill-indigo">.java</span>
+              </div>
+              <pre id="caseCodeSnippet" class="code-box"></pre>
+            </div>
+          </div>
+
+          <div class="decision-bar">
+            <div class="decision-prompt">
+              Existe elo direto de rastreabilidade neste par?
+            </div>
+            <div class="decision-buttons">
+              <button id="btnGuessYes" class="btn btn-yes" type="button">✓ Sim, existe elo</button>
+              <button id="btnGuessNo" class="btn btn-no" type="button">✕ Não existe elo</button>
+            </div>
+          </div>
+
+          <div id="challengeReveal" class="reveal-panel" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 04: SIMULADOR DE DESBALANCEAMENTO -->
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">04 <span class="tag-divider" aria-hidden="true"></span> O Achado Central (RQ2)</span>
+            <h2>Simulador de Desbalanceamento: 1:2 → 1:102,5</h2>
+            <p class="section-desc">
+              Em 1:2, <code>LSI</code> e <code>GPT-4o-mini</code> empatam (p_Holm = 0,17). Arraste para <strong>1:102,5</strong> (51× mais negativos) e veja os métodos clássicos explodirem em falsos alarmes.
+            </p>
+          </div>
+        </div>
+
+        <div class="card sim-controls" style="margin-bottom: 1.25rem;">
+          <div class="slider-row">
+            <label for="ratioSlider" class="slider-label">Proporção Positivos : Negativos</label>
+            <input id="ratioSlider" type="range" min="2" max="102.5" step="0.5" value="2" />
+            <span id="ratioDisplay" class="ratio-badge">1 : 2,0</span>
+          </div>
+          <div class="sim-toolbar">
+            <div id="ratioPresets" class="tabs" style="margin-bottom: 0;">
+              <button class="tab-btn active" type="button" data-ratio="2">1:2 (Amostra)</button>
+              <button class="tab-btn" type="button" data-ratio="5">1:5</button>
+              <button class="tab-btn" type="button" data-ratio="10">1:10</button>
+              <button class="tab-btn" type="button" data-ratio="50">1:50</button>
+              <button class="tab-btn" type="button" data-ratio="102.5">1:102,5 (Real)</button>
+            </div>
+            <div id="simMetricTabs" class="tabs" style="margin-bottom: 0;">
+              <button class="tab-btn active" type="button" data-metric="precision">Precisão</button>
+              <button class="tab-btn" type="button" data-metric="f1">F1-Score</button>
+              <button class="tab-btn" type="button" data-metric="mcc">MCC</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <span id="simChartTitle" class="card-head-title">Curva de Degradação</span>
+              <span class="pill pill-indigo">LLMs (sólido) vs. RI (tracejado)</span>
+            </div>
+            <div id="simChartWrap" class="chart-wrap"></div>
+            <div id="simLegend" class="chart-legend"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">Fila de Revisão (Falsos Positivos)</span>
+              <span id="simTotalPairsPill" class="pill pill-amber">858 pares</span>
+            </div>
+            <p id="simTakeaway" class="card-note"></p>
+            <div id="fpQueueList" class="fp-queue-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 05: RESULTADOS E CALCULADORA DE CUSTO -->
+    <section id="resultados" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">05 <span class="tag-divider" aria-hidden="true"></span> Resultados &amp; Custo (RQ1 &amp; RQ4)</span>
+            <h2>Métricas Completas e Orçamento via API</h2>
+            <p class="section-desc">
+              Filtre as 18 configurações (IC 95%, MCC e McNemar) e simule o custo para qualquer projeto Java.
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div id="tableFilterTabs" class="tabs" style="margin-bottom: 0;">
+            <button class="tab-btn active" type="button" data-filter="all">Todas (18)</button>
+            <button class="tab-btn" type="button" data-filter="Few-shot">Few-shot</button>
+            <button class="tab-btn" type="button" data-filter="Zero-shot">Zero-shot</button>
+            <button class="tab-btn" type="button" data-filter="CoT">CoT</button>
+            <button class="tab-btn" type="button" data-filter="Baseline RI">Baselines RI</button>
+          </div>
+          <div class="sort-control">
+            <label for="sortSelect">Ordenar por:</label>
+            <select id="sortSelect" class="select-input">
+              <option value="f1">F1-Score (maior)</option>
+              <option value="mcc">MCC (maior)</option>
+              <option value="precision">Precisão (maior)</option>
+              <option value="recall">Revocação (maior)</option>
+              <option value="costPer1k">Custo / 1k pares (menor)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mobile-scroll-hint">Deslize a tabela para o lado →</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modelo / Método</th>
+                <th>Estratégia</th>
+                <th>Precisão</th>
+                <th>Revocação</th>
+                <th>F1 (IC 95%)</th>
+                <th>MCC</th>
+                <th>VP / FP</th>
+                <th>Custo / 1k pares</th>
+                <th>McNemar / Notas</th>
+              </tr>
+            </thead>
+            <tbody id="metricsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">Simulador de Orçamento (RQ4)</span>
+              <span class="pill pill-emerald">~1.490 tokens/par</span>
+            </div>
+            <p class="card-note">
+              Defina o tamanho do projeto para estimar o custo na matriz completa.
+            </p>
+            <div class="calc-inputs">
+              <div class="calc-field">
+                <label for="calcReqs">Requisitos</label>
+                <input id="calcReqs" class="num-input" type="number" min="1" max="2000" value="131" />
+              </div>
+              <div class="calc-field">
+                <label for="calcClasses">Classes Java</label>
+                <input id="calcClasses" class="num-input" type="number" min="1" max="5000" value="226" />
+              </div>
+            </div>
+            <div class="tabs" style="margin-bottom: 0.9rem;">
+              <button class="tab-btn" type="button" data-calc-preset="50,80">Médio (50×80)</button>
+              <button class="tab-btn" type="button" data-calc-preset="131,226">iTrust (131×226)</button>
+              <button class="tab-btn" type="button" data-calc-preset="250,400">Grande (250×400)</button>
+            </div>
+            <div id="calcSummaryBox" class="mini-stat"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">Custo Estimado por Modelo</span>
+              <span id="calcPairsPill" class="pill pill-indigo">29.606 pares</span>
+            </div>
+            <div id="costCardsGrid" class="cost-cards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 06: RAIO-X DOS ERROS (RQ3) -->
+    <section id="erros" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">06 <span class="tag-divider" aria-hidden="true"></span> Raio-X dos Erros (RQ3)</span>
+            <h2>Por que os LLMs Ainda Erram?</h2>
+            <p class="section-desc">
+              Diagnóstico dos 130 FNs e 13 FPs do <code>GPT-4o-mini Few-shot</code>: classes <em>Hub</em> e acoplamento MVC.
+            </p>
+          </div>
+        </div>
+
+        <div id="rq3Tabs" class="tabs">
+          <button class="tab-btn active" type="button" data-rq3="fnFactors">Fatores de FN (n=130)</button>
+          <button class="tab-btn" type="button" data-rq3="classTypes">Camadas Java</button>
+          <button class="tab-btn" type="button" data-rq3="lexical">Similaridade Lexical</button>
+          <button class="tab-btn" type="button" data-rq3="hubsAndFps">Hubs &amp; Top FPs</button>
+        </div>
+
+        <div id="rq3Panel" class="card"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 07: CONCLUSÕES, LIMITAÇÕES & TRABALHOS FUTUROS -->
+    <section id="conclusoes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">07 <span class="tag-divider" aria-hidden="true"></span> Síntese Final</span>
+            <h2>Conclusões, Limitações e Trabalhos Futuros</h2>
+            <p class="section-desc">
+              O que levar deste TCC e os próximos passos para evoluir o pipeline.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">Conclusões</span>
+              <span class="pill pill-emerald">Recomendação</span>
+            </div>
+            <ul class="concl-list">
+              <li><strong>Amostra 1:2 ilude:</strong> empate em 1:2 vira vantagem clara dos LLMs em <strong>1:102,5</strong>.</li>
+              <li><strong>Few-shot vence:</strong> exemplos do domínio superam <em>Zero-shot</em> na maioria dos modelos.</li>
+              <li><strong>Ponto ótimo:</strong> <code>GPT-4o-mini Few-shot</code> (MCC = 0,620) a <strong>US$ 0,28/1k pares</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">Limitações</span>
+              <span class="pill pill-amber">Validade</span>
+            </div>
+            <ul class="concl-list">
+              <li><strong>Corpus único:</strong> avaliado apenas no sistema Java médico <em>iTrust</em>.</li>
+              <li><strong>Projeção:</strong> LLMs rodaram na amostra 1:2 (858 pares) com projeção até 1:102,5.</li>
+              <li><strong>Sem grafo:</strong> análise par a par sem <em>call graph</em> e sujeita a limites de API (429).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title">Trabalhos Futuros</span>
+              <span class="pill pill-indigo">Evolução</span>
+            </div>
+            <ul class="concl-list">
+              <li><strong>Pipeline híbrido:</strong> filtro barato <code>BM25/LSI</code> + re-ranker <code>GPT-4o-mini Few-shot</code>.</li>
+              <li><strong>Grafo de chamadas / AST:</strong> atacar os 80,8% de FNs em classes <em>Hub</em>.</li>
+              <li><strong>Multi-repositório:</strong> replicar em projetos industriais e outras linguagens.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-cin-logo" src="assets/cin-logo-full.png" alt="Centro de Informática · UFPE" />
+        <div>
+          <div class="footer-title"><strong>TCC · CIn/UFPE (2026)</strong> · Lucas Luis de Souza · Orientadora: Profa. Dra. Jéssyka Vilela</div>
+          <div class="footer-sub">
+            Repositório: <a href="https://github.com/LucasLuis-Dev/tcc-tlr-llm" target="_blank" rel="noopener">github.com/LucasLuis-Dev/tcc-tlr-llm</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-mono">Offline-first: <code>docs/index.html</code></div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
