@@ -367,7 +367,7 @@
       $("simChartTitle").textContent = metricTitles[currentMetric];
 
       $("simChartWrap").innerHTML =
-        '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="auto" role="img" aria-label="Gráfico de sensibilidade ao desbalanceamento">' +
+        '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Gráfico de sensibilidade ao desbalanceamento">' +
           gridLines + xTicks + cursorLine + lines +
         '</svg>';
 
@@ -653,7 +653,7 @@
               '<div class="rq3-bars">' +
                 ea.topHubs.map(function (h) {
                   return (
-                    '<div class="mini-stat" style="display:flex;justify-content:space-between;align-items:center;">' +
+                    '<div class="mini-stat" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">' +
                       '<div><strong><code>' + esc(h.name) + '</code></strong><div style="font-size:0.78rem;color:var(--text-soft)">' + h.totalLinks + ' elos no gabarito</div></div>' +
                       '<span class="pill pill-crimson">' + h.refFn + ' FNs na ref.</span>' +
                     '</div>'
